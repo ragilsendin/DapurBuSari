@@ -6,52 +6,69 @@
 <title>Dashboard Persediaan – Dapur Bu Sari</title>
 <meta name="theme-color" content="#0f766e">
 <style>
-:root{--bg:#f4f6f8;--card:#fff;--tx:#1b2430;--mut:#667085;--bd:#e4e7ec;--pri:#0f766e;
---red:#d92d20;--redb:#fef3f2;--amb:#b54708;--ambb:#fffaeb;--grn:#067647;--grnb:#ecfdf3;--blu:#175cd3;--blub:#eff8ff;--gry:#475467;--gryb:#f2f4f7}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1319;--card:#171d26;--tx:#e8edf3;--mut:#9aa7b6;--bd:#2a3340;--pri:#2dd4bf;
---redb:#3a1613;--red:#ff7a70;--ambb:#35260c;--amb:#fdb022;--grnb:#0d2a1d;--grn:#47cd89;--blub:#0f2542;--blu:#84caff;--gryb:#222a35;--gry:#b0bcc9}}
+:root{--bg:#f1f4f9;--card:#fff;--tx:#14202b;--mut:#64748b;--bd:#e5e9f0;--pri:#0f766e;
+--red:#dc2626;--redb:#fef2f2;--amb:#b45309;--ambb:#fffbeb;--grn:#059669;--grnb:#ecfdf5;--blu:#2563eb;--blub:#eff6ff;--gry:#475569;--gryb:#f1f5f9;
+--sh:0 1px 2px #0f172a0d,0 6px 18px #0f172a12;--sh2:0 12px 28px #0f172a24}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1117;--card:#151c26;--tx:#e8edf3;--mut:#9aa7b6;--bd:#273140;--pri:#2dd4bf;--redb:#3a1613;--red:#ff7a70;--ambb:#35260c;--amb:#fdb022;--grnb:#0d2a1d;--grn:#47cd89;--blub:#0f2542;--blu:#84caff;--gryb:#1f2733;--gry:#b0bcc9;--sh:0 1px 2px #0006,0 6px 18px #0004}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
-header{background:var(--pri);color:#fff;padding:14px 16px}header .in,main{max-width:1180px;margin:0 auto}
+body{margin:0;font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:radial-gradient(900px 300px at 85% -40%,#2dd4bf55,transparent),linear-gradient(135deg,#0f766e,#0c4a5e 60%,#1e3a8a);color:#fff;padding:18px 16px 64px}
+header .in,main{max-width:1180px;margin:0 auto}
 header .in{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-h1{font-size:19px;margin:0}header small{opacity:.9;display:block}
-button,.btn{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:7px 12px;cursor:pointer;text-decoration:none;display:inline-block}
-header button{background:#ffffff26;color:#fff;border-color:#ffffff55}
-main{padding:16px}section{margin-bottom:22px}
-h2{font-size:16px;margin:0 0 10px}h2 span{font-weight:400;color:var(--mut);font-size:13px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.kpi{cursor:pointer;text-align:left;padding:14px;border-radius:12px;border:1px solid var(--bd);background:var(--card)}
-.kpi b{display:block;font-size:26px;line-height:1.2}.kpi.money b{font-size:20px}.kpi span{color:var(--mut);font-size:13px}.kpi em{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:4px}
-.kpi.red{border-left:5px solid var(--red)}.kpi.amb{border-left:5px solid var(--amb)}.kpi.blu{border-left:5px solid var(--blu)}.kpi.gry{border-left:5px solid var(--gry)}.kpi.grn{border-left:5px solid var(--pri)}
-.kpi.red b{color:var(--red)}.kpi.amb b{color:var(--amb)}.kpi.blu b{color:var(--blu)}
-.list{display:grid;gap:8px}
-.al{display:flex;gap:10px;padding:10px 12px;border-radius:10px;border-left:5px solid;font-size:14px}
-.al.critical{background:var(--redb);border-color:var(--red)}.al.warning{background:var(--ambb);border-color:var(--amb)}.al.info{background:var(--blub);border-color:var(--blu)}
-.al i{font-style:normal;font-weight:700;font-size:11px;text-transform:uppercase;min-width:58px;padding-top:2px}
+h1{font-size:22px;margin:0;letter-spacing:-.3px}header small{opacity:.85;display:block}
+button,.btn{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block;transition:.15s}
+header button{background:#ffffff22;color:#fff;border-color:#ffffff55}header button:hover{background:#ffffff38}
+.hero{max-width:1180px;margin:18px auto 0;display:flex;gap:14px;align-items:center;background:#ffffff1c;border:1px solid #ffffff33;border-radius:16px;padding:14px 18px;backdrop-filter:blur(6px)}
+.hero b{font-size:18px;display:block}.hero small{opacity:.9}.hero .dot{width:14px;height:14px;border-radius:50%;flex:none;background:#34d399;box-shadow:0 0 0 6px #34d39944}
+.hero.red .dot{background:#f87171;box-shadow:0 0 0 6px #f8717155;animation:pl 1.6s infinite}.hero.amb .dot{background:#fbbf24;box-shadow:0 0 0 6px #fbbf2455}
+@keyframes pl{50%{box-shadow:0 0 0 11px #f8717100}}
+main{padding:0 16px 16px;margin-top:-38px}section{margin-bottom:26px}
+h2{font-size:17px;margin:0 0 12px;display:flex;align-items:baseline;gap:8px}h2 span{font-weight:400;color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;box-shadow:var(--sh)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.kpi{position:relative;cursor:pointer;text-align:left;padding:16px;border-radius:16px;border:1px solid var(--bd);background:var(--card);box-shadow:var(--sh);overflow:hidden}
+.kpi:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.kpi b{display:block;font-size:30px;line-height:1.15;margin-top:4px;letter-spacing:-.5px}.kpi.money b{font-size:23px;padding-top:5px}
+.kpi span{color:var(--mut);font-size:13px;font-weight:600}.kpi em{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:6px;line-height:1.3}
+.kpi .ic{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-size:18px}
+.kpi.grn{background:linear-gradient(160deg,var(--grnb),var(--card) 65%)}.kpi.grn .ic{background:var(--grnb)}
+.kpi.red{background:linear-gradient(160deg,var(--redb),var(--card) 65%)}.kpi.red .ic{background:var(--redb)}.kpi.red b{color:var(--red)}
+.kpi.amb{background:linear-gradient(160deg,var(--ambb),var(--card) 65%)}.kpi.amb .ic{background:var(--ambb)}.kpi.amb b{color:var(--amb)}
+.kpi.blu{background:linear-gradient(160deg,var(--blub),var(--card) 65%)}.kpi.blu .ic{background:var(--blub)}.kpi.blu b{color:var(--blu)}
+.kpi.gry{background:linear-gradient(160deg,var(--gryb),var(--card) 65%)}.kpi.gry .ic{background:var(--gryb)}
+.list{display:grid;gap:10px}
+.al{display:flex;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--bd);border-left:6px solid;font-size:14px;background:var(--card);box-shadow:var(--sh)}
+.al.critical{border-left-color:var(--red);background:linear-gradient(90deg,var(--redb),var(--card) 55%)}.al.warning{border-left-color:var(--amb);background:linear-gradient(90deg,var(--ambb),var(--card) 55%)}.al.info{border-left-color:var(--blu);background:linear-gradient(90deg,var(--blub),var(--card) 55%)}
+.al i{font-style:normal;font-weight:700;font-size:11px;text-transform:uppercase;min-width:78px;padding-top:2px;white-space:nowrap}
 .critical i{color:var(--red)}.warning i{color:var(--amb)}.info i{color:var(--blu)}
-.act{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.act .n{display:flex;gap:10px;align-items:flex-start;flex:1;min-width:230px}
-.pr{flex:none;font-weight:700;font-size:12px;border-radius:99px;padding:2px 9px;white-space:nowrap}
-.p1,.p2{background:var(--redb);color:var(--red)}.p3,.p4{background:var(--ambb);color:var(--amb)}.p5,.p6{background:var(--blub);color:var(--blu)}
-.wa{background:#25d366;color:#053b1b;border-color:#25d366;font-weight:600}.wa[disabled]{background:var(--gryb);color:var(--mut);border-color:var(--bd);cursor:not-allowed}
-.chip{padding:2px 10px;border-radius:99px;font-weight:600;font-size:13px;white-space:nowrap}
+.act{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;transition:.15s}.act:hover{box-shadow:var(--sh2)}
+.act .n{display:flex;gap:12px;align-items:center;flex:1;min-width:230px}
+.pr{flex:none;width:30px;height:30px;display:grid;place-items:center;font-weight:700;font-size:14px;border-radius:50%}
+.p1,.p2{background:var(--red);color:#fff}.p3,.p4{background:var(--amb);color:#fff}.p5,.p6{background:var(--blu);color:#fff}
+.wa{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border-color:transparent;font-weight:600;box-shadow:0 4px 12px #16a34a44}.wa:hover{transform:translateY(-1px)}
+.wa[disabled]{background:var(--gryb);color:var(--mut);box-shadow:none;cursor:not-allowed;transform:none}
+.chip{padding:3px 11px;border-radius:99px;font-weight:700;font-size:12px;white-space:nowrap}
 .Aman{background:var(--grnb);color:var(--grn)}.Pesan{background:var(--ambb);color:var(--amb)}.Habis{background:var(--redb);color:var(--red)}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.tools input,.tools select{font:inherit;padding:7px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx)}.tools input{flex:1;min-width:150px}
-table{width:100%;border-collapse:collapse}th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}th{font-size:12px;color:var(--mut);text-transform:uppercase;cursor:pointer}td.n,th.n{text-align:right}
-td.nm{white-space:normal;min-width:190px}td.nm small{color:var(--mut);display:block}.tag{font-size:11px;padding:1px 7px;border-radius:6px;background:var(--gryb);color:var(--gry);margin-left:4px}
-.grid2{display:grid;grid-template-columns:3fr 2fr;gap:12px}
-.seg{display:inline-flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}.seg button{border:0;border-radius:0;padding:4px 10px;font-size:13px}.seg .on{background:var(--pri);color:#fff}
-.bar{display:grid;grid-template-columns:minmax(80px,1.2fr) 3fr auto;gap:8px;align-items:center;margin:8px 0;font-size:13px}.bar div div{height:12px;border-radius:6px;background:var(--pri)}.bar>div{background:var(--gryb);border-radius:6px}
-svg text{fill:var(--mut);font-size:11px}.note{color:var(--mut);font-size:13px}
-#banner{display:none;margin-bottom:14px;padding:10px 14px;border-radius:10px;background:var(--ambb);color:var(--amb);font-size:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools input,.tools select{font:inherit;padding:9px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);box-shadow:var(--sh)}.tools input{flex:1;min-width:150px}
+table{width:100%;border-collapse:collapse}th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;cursor:pointer}tbody tr:hover{background:var(--gryb)}tbody tr:last-child td{border:0}
+td.n,th.n{text-align:right}td.nm{white-space:normal;min-width:200px}td.nm small{color:var(--mut);display:block}
+.tag{font-size:11px;padding:1px 8px;border-radius:6px;background:var(--gryb);color:var(--gry);margin:2px 4px 0 0;display:inline-block}
+.sv{min-width:110px}.sv b{font-weight:600}.sb{position:relative;height:7px;border-radius:4px;background:var(--gryb);margin-top:5px}
+.sb div{height:100%;border-radius:4px}.sb u{position:absolute;top:-3px;width:2px;height:13px;background:var(--tx);opacity:.55}
+.sb.Aman div{background:var(--grn)}.sb.Pesan div{background:var(--amb)}.sb.Habis div{background:var(--red)}
+.grid2{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--gryb)}.seg button{border:0;border-radius:0;padding:4px 11px;font-size:13px;background:none}.seg .on{background:var(--pri);color:#fff}
+.bar{display:grid;grid-template-columns:minmax(80px,1.2fr) 3fr auto;gap:10px;align-items:center;margin:11px 0;font-size:13px}.bar>div{background:var(--gryb);border-radius:7px}.bar div div{height:14px;border-radius:7px;background:linear-gradient(90deg,#14b8a6,#0f766e)}
+svg text{fill:var(--mut);font-size:11px}.note{color:var(--mut);font-size:13px}details summary{cursor:pointer}
+#banner{display:none;margin-bottom:16px;padding:12px 16px;border-radius:14px;background:var(--ambb);color:var(--amb);font-size:14px;border:1px solid var(--amb);box-shadow:var(--sh)}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi.money{grid-column:span 2}.grid2{grid-template-columns:1fr}}
-@media(max-width:700px){table,tbody,tr,td{display:block}thead{display:none}tr{border:1px solid var(--bd);border-radius:10px;margin-bottom:10px;padding:6px 10px}
-td{display:flex;justify-content:space-between;gap:10px;border:0;padding:4px 0;white-space:normal}td::before{content:attr(data-l);color:var(--mut);font-size:13px}td.nm{display:block}td.nm::before{display:none}}
+@media(max-width:700px){h1{font-size:19px}table,tbody,tr,td{display:block}thead{display:none}tr{border:1px solid var(--bd);border-radius:12px;margin-bottom:10px;padding:8px 12px;background:var(--card)}
+td{display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;padding:4px 0;white-space:normal}td::before{content:attr(data-l);color:var(--mut);font-size:13px}td.nm{display:block}td.nm::before{display:none}.sv{min-width:120px}}
 </style>
 </head>
 <body>
-<header><div class="in"><div><h1 id="title">Dashboard Persediaan</h1><small id="sub">Memuat data…</small></div><button id="reload">↻ Perbarui</button></div></header>
+<header><div class="in"><div><h1 id="title">Dashboard Persediaan</h1><small id="sub">Memuat data…</small></div><button id="reload">↻ Perbarui</button></div><div class="hero" id="hero"><span class="dot"></span><div><b>Memuat…</b></div></div></header>
 <main>
 <div id="banner"></div>
 <section><div class="kpis" id="kpis"></div></section>
@@ -59,7 +76,7 @@ td{display:flex;justify-content:space-between;gap:10px;border:0;padding:4px 0;wh
 <section><h2>✅ Today's Action <span>urut dari paling mendesak</span></h2><div class="list" id="actions"></div><p class="note" id="waHint"></p></section>
 <section id="inv"><h2>📦 Inventory Monitoring</h2>
 <div class="tools"><input id="q" placeholder="Cari produk / kode…"><select id="fs"><option value="">Semua status</option><option>Habis</option><option>Pesan</option><option>Aman</option><option value="overstock">Overstock</option><option value="slow">Slow-moving</option></select><select id="fc"><option value="">Semua kategori</option></select></div>
-<div class="card" style="padding:4px 8px"><table><thead><tr id="thead"></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="card" style="padding:4px 8px;overflow-x:auto"><table><thead><tr id="thead"></tr></thead><tbody id="rows"></tbody></table></div>
 <p class="note">Status: <b>Habis</b> = stok ≤ 0 · <b>Pesan</b> = stok ≤ ROP · <b>Aman</b> = di atas ROP. Days of Supply = stok ÷ rata-rata penjualan harian (14 hari terakhir).</p></section>
 <section><h2>📈 Sales Analysis</h2><div class="grid2">
 <div class="card"><div class="tools" style="justify-content:space-between;margin:0 0 6px"><b>Tren penjualan harian</b><span><span class="seg" id="sm"></span> <span class="seg" id="sr"></span></span></div><div id="line"></div></div>
@@ -78,8 +95,10 @@ async function load(){
   const c=window.APP_CONFIG||{},api=c.API_URL;
   const url=api?api+(c.API_KEY?(api.includes('?')?'&':'?')+'key='+encodeURIComponent(c.API_KEY):''):'data/snapshot.json';
   $('#sub').textContent='Memuat data…';
-  try{const r=await fetch(url,{cache:'no-store'});D=await r.json();if(D.error)throw new Error(D.error);render()}
-  catch(e){$('#sub').textContent='Gagal memuat data';const b=$('#banner');b.style.display='block';b.textContent='Tidak bisa mengambil data: '+e.message+'. Periksa API_URL di config.js dan pengaturan deployment Apps Script (akses: Anyone).'}
+  try{const r=await fetch(url,{cache:'no-store'}),txt=await r.text();let j;
+    try{j=JSON.parse(txt)}catch(_){throw new Error(api?'alamat API dibuka tetapi tidak mengembalikan data. Penyebab umum: URL bukan yang berakhiran /exec, atau akses deployment belum "Anyone".':'API_URL di config.js (di GitHub) masih kosong, dan file data/snapshot.json juga tidak ada.')}
+    D=j;if(D.error)throw new Error(D.error);render()}
+  catch(e){$('#sub').textContent='Gagal memuat data';const b=$('#banner');b.style.display='block';b.textContent='Tidak bisa mengambil data: '+e.message;$('#hero').innerHTML='<span class="dot"></span><div><b>Data belum bisa dimuat</b><small>Sumber: '+(api?'API Apps Script':'snapshot lokal')+'</small></div>'}
 }
 function wa(it,big){
   const s=it.supplier||{},m=D.cfg.waTemplate;
@@ -93,13 +112,15 @@ function render(){
   $('#title').textContent='Persediaan '+D.cfg.namaUsaha;
   $('#sub').textContent='Data per '+tgl(D.refDate)+(D.snapshot?' · snapshot Excel':' · live dari Google Sheets');
   const nm=f=>{const a=I.filter(f).map(i=>i.nama);return a.length?a.slice(0,2).join(', ')+(a.length>2?' +'+(a.length-2):''):'Tidak ada'};
+  const hb=k.habis,rs=k.restock,hc=$('#hero');hc.className='hero '+(hb?'red':rs?'amb':'grn');
+  hc.innerHTML=`<span class="dot"></span><div><b>${hb?hb+' produk habis'+(rs?' dan '+rs+' perlu dipesan':''):rs?rs+' produk perlu dipesan':'Semua stok aman'}</b><small>${hb||rs?'Lihat “Today\'s Action” di bawah untuk langkah selanjutnya.':'Tidak ada tindakan mendesak hari ini.'}</small></div>`;
   const K=[['money grn','Total nilai stok',rp(k.nilaiStok),k.totalItem+' produk · harga beli',''],['red','Stok habis',k.habis,nm(i=>i.status==='Habis'),'Habis'],
    ['amb','Perlu restock',k.restock,nm(i=>i.status==='Pesan'),'Pesan'],['blu','Overstock',k.overstock,nm(i=>i.overstock),'overstock'],['gry','Slow-moving',k.slow,nm(i=>i.slow),'slow']];
-  $('#kpis').innerHTML=K.map(x=>`<button class="kpi ${x[0]}" data-f="${x[4]}"><span>${x[1]}</span><b>${x[2]}</b><em>${esc(x[3])}</em></button>`).join('');
+  $('#kpis').innerHTML=K.map((x,ix)=>`<button class="kpi ${x[0]}" data-f="${x[4]}"><i class="ic">${['💰','⛔','🛒','📚','🐢'][ix]}</i><span>${x[1]}</span><b>${x[2]}</b><em>${esc(x[3])}</em></button>`).join('');
   document.querySelectorAll('.kpi').forEach(b=>b.onclick=()=>{$('#fs').value=b.dataset.f;table();$('#inv').scrollIntoView()});
   const L={critical:'Kritis',warning:'Waspada',info:'Info'};
   $('#alCount').textContent=D.alerts.length+' peringatan';
-  $('#alerts').innerHTML=D.alerts.length?D.alerts.map(a=>`<div class="al ${a.level}"><i>${L[a.level]}</i><span>${esc(a.text)}</span></div>`).join(''):'<div class="card">Tidak ada masalah persediaan. 🎉</div>';
+  $('#alerts').innerHTML=D.alerts.length?D.alerts.map(a=>`<div class="al ${a.level}"><i>${{critical:'🔴',warning:'🟠',info:'🔵'}[a.level]} ${L[a.level]}</i><span>${esc(a.text)}</span></div>`).join(''):'<div class="card">Tidak ada masalah persediaan. 🎉</div>';
   $('#actions').innerHTML=D.actions.length?D.actions.map((a,n)=>{const it=by[a.kode],show=it&&(it.status!=='Aman'||it.risk);
    return `<div class="card act"><div class="n"><span class="pr p${a.priority}">${n+1}</span><span>${esc(a.text)}</span></div>${show?wa(it):''}</div>`}).join(''):'<div class="card">Belum ada tindakan hari ini.</div>';
   const noWa=I.filter(i=>(i.status!=='Aman')&&!(i.supplier&&i.supplier.wa)).length;
@@ -109,6 +130,7 @@ function render(){
   $('#foot').textContent='Email notifikasi ROP: '+(D.cfg.emailAktif?'aktif (dikirim otomatis tiap pagi lewat Apps Script).':'belum aktif — isi EMAIL_PENERIMA di sheet Config lalu pasang trigger.')+(D.generatedAt?' · Diperbarui '+new Date(D.generatedAt).toLocaleString('id-ID'):'');
   if(D.snapshot){const b=$('#banner');b.style.display='block';b.textContent='Mode snapshot: data dibaca dari file Excel, bukan live. Isi API_URL di config.js agar terhubung ke Google Sheets.'}
 }
+function sbar(i){const mx=Math.max(i.stok,i.rop*2,1);return `<div class="sv"><b>${nf(i.stok)} ${i.satuan}</b><div class="sb ${i.status}" title="Garis hitam = titik ROP"><div style="width:${Math.max(0,i.stok)/mx*100}%"></div><u style="left:${i.rop/mx*100}%"></u></div></div>`}
 const COLS=[['prio','Produk'],['stok','Stok','n'],['rop','ROP','n'],['status','Status'],['dos','Days of Supply','n'],['lead','Lead time','n'],['trendPct','Tren 14 hari'],['nilai','Nilai stok','n']];
 function table(){
   $('#thead').innerHTML=COLS.map(c=>`<th class="${c[2]||''}" data-k="${c[0]}">${c[1]}${sort.k===c[0]?(sort.d>0?' ▲':' ▼'):''}</th>`).join('')+'<th></th>';
@@ -119,7 +141,7 @@ function table(){
   a.sort((x,y)=>(v(x)>v(y)?1:v(x)<v(y)?-1:0)*sort.d);
   const T={Meningkat:'▲ Naik',Stabil:'● Stabil',Menurun:'▼ Turun'};
   $('#rows').innerHTML=a.map(i=>`<tr><td class="nm" data-l="Produk"><b>${esc(i.nama)}</b><small>${i.kode} · ${esc(i.kategori)}</small>${i.overstock?'<span class="tag">overstock</span>':''}${i.slow?'<span class="tag">slow-moving</span>':''}${i.risk?'<span class="tag">risiko habis</span>':''}</td>
-   <td class="n" data-l="Stok">${nf(i.stok)} ${i.satuan}</td><td class="n" data-l="ROP">${nf(i.rop)}</td><td data-l="Status"><span class="chip ${i.status}">${i.status}</span></td>
+   <td class="n" data-l="Stok">${sbar(i)}</td><td class="n" data-l="ROP">${nf(i.rop)}</td><td data-l="Status"><span class="chip ${i.status}">${i.status}</span></td>
    <td class="n" data-l="Days of Supply">${i.dos===null?'Tidak ada penjualan':r1(i.dos)+' hari'}</td><td class="n" data-l="Lead time">${i.lead} hari</td>
    <td data-l="Tren">${T[i.trend]}${i.trendPct!==null?' ('+(i.trendPct>0?'+':'')+Math.round(i.trendPct)+'%)':''}</td><td class="n" data-l="Nilai stok">${rp(i.nilai)}</td>
    <td>${i.status!=='Aman'?wa(i):''}</td></tr>`).join('')||'<tr><td colspan="9">Tidak ada produk yang cocok.</td></tr>';
@@ -132,10 +154,10 @@ function sales(){
   const pts=[];for(let i=n-1;i>=0;i--){const d=new Date(end-i*864e5).toISOString().slice(0,10);pts.push({d,v:(m[d]||{})[ui.m]||0})}
   const W=640,H=230,P={l:46,r:10,t:10,b:26},mx=Math.max(1,...pts.map(p=>p.v))*1.1,X=i=>P.l+(W-P.l-P.r)*i/Math.max(1,pts.length-1),Y=v=>H-P.b-(H-P.t-P.b)*v/mx;
   const fm=v=>ui.m==='omzet'?(v>=1e6?r1(v/1e6)+' jt':nf(v/1e3)+' rb'):nf(v);
-  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Tren penjualan harian">`;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Tren penjualan harian"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b8a6" stop-opacity=".45"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0"/></linearGradient></defs>`;
   for(let g=0;g<=4;g++){const v=mx*g/4;s+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--bd)"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end">${fm(v)}</text>`}
   const path=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1)).join('');
-  s+=`<path d="${path}L${X(pts.length-1)} ${H-P.b}L${X(0)} ${H-P.b}Z" fill="var(--pri)" opacity=".12"/><path d="${path}" fill="none" stroke="var(--pri)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  s+=`<path d="${path}L${X(pts.length-1)} ${H-P.b}L${X(0)} ${H-P.b}Z" fill="url(#g)"/><path d="${path}" fill="none" stroke="var(--pri)" stroke-width="2.5" stroke-linejoin="round"/>`;
   pts.forEach((p,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(p.v)}" r="${pts.length>40?2:3.5}" fill="var(--pri)"><title>${tgl(p.d)}: ${ui.m==='omzet'?rp(p.v):nf(p.v)+' unit'}</title></circle>`});
   [0,Math.floor((pts.length-1)/2),pts.length-1].forEach((i,j)=>{s+=`<text x="${X(i)}" y="${H-6}" text-anchor="${j==0?'start':j==2?'end':'middle'}">${tgl(pts[i].d).replace(/ \d{4}$/,'')}</text>`});
   $('#line').innerHTML=s+'</svg>';
