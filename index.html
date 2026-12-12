@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Persediaan – Dapur Bu Sari</title>
+<meta name="theme-color" content="#0f766e">
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--tx:#1b2430;--mut:#667085;--bd:#e4e7ec;--pri:#0f766e;
+--red:#d92d20;--redb:#fef3f2;--amb:#b54708;--ambb:#fffaeb;--grn:#067647;--grnb:#ecfdf3;--blu:#175cd3;--blub:#eff8ff;--gry:#475467;--gryb:#f2f4f7}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1319;--card:#171d26;--tx:#e8edf3;--mut:#9aa7b6;--bd:#2a3340;--pri:#2dd4bf;
+--redb:#3a1613;--red:#ff7a70;--ambb:#35260c;--amb:#fdb022;--grnb:#0d2a1d;--grn:#47cd89;--blub:#0f2542;--blu:#84caff;--gryb:#222a35;--gry:#b0bcc9}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:var(--pri);color:#fff;padding:14px 16px}header .in,main{max-width:1180px;margin:0 auto}
+header .in{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:19px;margin:0}header small{opacity:.9;display:block}
+button,.btn{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:7px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+header button{background:#ffffff26;color:#fff;border-color:#ffffff55}
+main{padding:16px}section{margin-bottom:22px}
+h2{font-size:16px;margin:0 0 10px}h2 span{font-weight:400;color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.kpi{cursor:pointer;text-align:left;padding:14px;border-radius:12px;border:1px solid var(--bd);background:var(--card)}
+.kpi b{display:block;font-size:26px;line-height:1.2}.kpi.money b{font-size:20px}.kpi span{color:var(--mut);font-size:13px}.kpi em{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:4px}
+.kpi.red{border-left:5px solid var(--red)}.kpi.amb{border-left:5px solid var(--amb)}.kpi.blu{border-left:5px solid var(--blu)}.kpi.gry{border-left:5px solid var(--gry)}.kpi.grn{border-left:5px solid var(--pri)}
+.kpi.red b{color:var(--red)}.kpi.amb b{color:var(--amb)}.kpi.blu b{color:var(--blu)}
+.list{display:grid;gap:8px}
+.al{display:flex;gap:10px;padding:10px 12px;border-radius:10px;border-left:5px solid;font-size:14px}
+.al.critical{background:var(--redb);border-color:var(--red)}.al.warning{background:var(--ambb);border-color:var(--amb)}.al.info{background:var(--blub);border-color:var(--blu)}
+.al i{font-style:normal;font-weight:700;font-size:11px;text-transform:uppercase;min-width:58px;padding-top:2px}
+.critical i{color:var(--red)}.warning i{color:var(--amb)}.info i{color:var(--blu)}
+.act{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.act .n{display:flex;gap:10px;align-items:flex-start;flex:1;min-width:230px}
+.pr{flex:none;font-weight:700;font-size:12px;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.p1,.p2{background:var(--redb);color:var(--red)}.p3,.p4{background:var(--ambb);color:var(--amb)}.p5,.p6{background:var(--blub);color:var(--blu)}
+.wa{background:#25d366;color:#053b1b;border-color:#25d366;font-weight:600}.wa[disabled]{background:var(--gryb);color:var(--mut);border-color:var(--bd);cursor:not-allowed}
+.chip{padding:2px 10px;border-radius:99px;font-weight:600;font-size:13px;white-space:nowrap}
+.Aman{background:var(--grnb);color:var(--grn)}.Pesan{background:var(--ambb);color:var(--amb)}.Habis{background:var(--redb);color:var(--red)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.tools input,.tools select{font:inherit;padding:7px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx)}.tools input{flex:1;min-width:150px}
+table{width:100%;border-collapse:collapse}th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}th{font-size:12px;color:var(--mut);text-transform:uppercase;cursor:pointer}td.n,th.n{text-align:right}
+td.nm{white-space:normal;min-width:190px}td.nm small{color:var(--mut);display:block}.tag{font-size:11px;padding:1px 7px;border-radius:6px;background:var(--gryb);color:var(--gry);margin-left:4px}
+.grid2{display:grid;grid-template-columns:3fr 2fr;gap:12px}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}.seg button{border:0;border-radius:0;padding:4px 10px;font-size:13px}.seg .on{background:var(--pri);color:#fff}
+.bar{display:grid;grid-template-columns:minmax(80px,1.2fr) 3fr auto;gap:8px;align-items:center;margin:8px 0;font-size:13px}.bar div div{height:12px;border-radius:6px;background:var(--pri)}.bar>div{background:var(--gryb);border-radius:6px}
+svg text{fill:var(--mut);font-size:11px}.note{color:var(--mut);font-size:13px}
+#banner{display:none;margin-bottom:14px;padding:10px 14px;border-radius:10px;background:var(--ambb);color:var(--amb);font-size:14px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi.money{grid-column:span 2}.grid2{grid-template-columns:1fr}}
+@media(max-width:700px){table,tbody,tr,td{display:block}thead{display:none}tr{border:1px solid var(--bd);border-radius:10px;margin-bottom:10px;padding:6px 10px}
+td{display:flex;justify-content:space-between;gap:10px;border:0;padding:4px 0;white-space:normal}td::before{content:attr(data-l);color:var(--mut);font-size:13px}td.nm{display:block}td.nm::before{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><div><h1 id="title">Dashboard Persediaan</h1><small id="sub">Memuat data…</small></div><button id="reload">↻ Perbarui</button></div></header>
+<main>
+<div id="banner"></div>
+<section><div class="kpis" id="kpis"></div></section>
+<section><h2>⚠ Critical Alerts <span id="alCount"></span></h2><div class="list" id="alerts"></div></section>
+<section><h2>✅ Today's Action <span>urut dari paling mendesak</span></h2><div class="list" id="actions"></div><p class="note" id="waHint"></p></section>
+<section id="inv"><h2>📦 Inventory Monitoring</h2>
+<div class="tools"><input id="q" placeholder="Cari produk / kode…"><select id="fs"><option value="">Semua status</option><option>Habis</option><option>Pesan</option><option>Aman</option><option value="overstock">Overstock</option><option value="slow">Slow-moving</option></select><select id="fc"><option value="">Semua kategori</option></select></div>
+<div class="card" style="padding:4px 8px"><table><thead><tr id="thead"></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">Status: <b>Habis</b> = stok ≤ 0 · <b>Pesan</b> = stok ≤ ROP · <b>Aman</b> = di atas ROP. Days of Supply = stok ÷ rata-rata penjualan harian (14 hari terakhir).</p></section>
+<section><h2>📈 Sales Analysis</h2><div class="grid2">
+<div class="card"><div class="tools" style="justify-content:space-between;margin:0 0 6px"><b>Tren penjualan harian</b><span><span class="seg" id="sm"></span> <span class="seg" id="sr"></span></span></div><div id="line"></div></div>
+<div class="card"><div class="tools" style="justify-content:space-between;margin:0 0 6px"><b>Produk terlaris</b><span class="seg" id="sp"></span></div><div id="top"></div></div></div></section>
+<section id="dq"></section>
+<p class="note" id="foot"></p>
+</main>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),nf=n=>Math.round(n).toLocaleString('id-ID'),r1=n=>(Math.round(n*10)/10).toLocaleString('id-ID');
+const tgl=s=>new Date(s+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+let D,flt='',sort={k:'prio',d:1},ui={m:'qty',r:30,p:14};
+const PR={Habis:0,Pesan:1,Aman:2};
+async function load(){
+  const c=window.APP_CONFIG||{},api=c.API_URL;
+  const url=api?api+(c.API_KEY?(api.includes('?')?'&':'?')+'key='+encodeURIComponent(c.API_KEY):''):'data/snapshot.json';
+  $('#sub').textContent='Memuat data…';
+  try{const r=await fetch(url,{cache:'no-store'});D=await r.json();if(D.error)throw new Error(D.error);render()}
+  catch(e){$('#sub').textContent='Gagal memuat data';const b=$('#banner');b.style.display='block';b.textContent='Tidak bisa mengambil data: '+e.message+'. Periksa API_URL di config.js dan pengaturan deployment Apps Script (akses: Anyone).'}
+}
+function wa(it,big){
+  const s=it.supplier||{},m=D.cfg.waTemplate;
+  if(!s.wa)return `<button class="btn wa" disabled title="Isi nomor WhatsApp di sheet Supplier">WhatsApp belum diatur</button>`;
+  const t=m.replace(/{supplier}/g,s.nama||'Supplier').replace(/{toko}/g,D.cfg.namaUsaha).replace(/{barang}/g,it.nama).replace(/{kode}/g,it.kode)
+   .replace(/{qty}/g,it.rec>0?it.rec:'…').replace(/{satuan}/g,it.satuan).replace(/{stok}/g,it.stok);
+  return `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${s.wa}?text=${encodeURIComponent(t)}">💬 Pesan via WhatsApp</a>`;
+}
+function render(){
+  const k=D.kpi,I=D.items,by={};I.forEach(i=>by[i.kode]=i);
+  $('#title').textContent='Persediaan '+D.cfg.namaUsaha;
+  $('#sub').textContent='Data per '+tgl(D.refDate)+(D.snapshot?' · snapshot Excel':' · live dari Google Sheets');
+  const nm=f=>{const a=I.filter(f).map(i=>i.nama);return a.length?a.slice(0,2).join(', ')+(a.length>2?' +'+(a.length-2):''):'Tidak ada'};
+  const K=[['money grn','Total nilai stok',rp(k.nilaiStok),k.totalItem+' produk · harga beli',''],['red','Stok habis',k.habis,nm(i=>i.status==='Habis'),'Habis'],
+   ['amb','Perlu restock',k.restock,nm(i=>i.status==='Pesan'),'Pesan'],['blu','Overstock',k.overstock,nm(i=>i.overstock),'overstock'],['gry','Slow-moving',k.slow,nm(i=>i.slow),'slow']];
+  $('#kpis').innerHTML=K.map(x=>`<button class="kpi ${x[0]}" data-f="${x[4]}"><span>${x[1]}</span><b>${x[2]}</b><em>${esc(x[3])}</em></button>`).join('');
+  document.querySelectorAll('.kpi').forEach(b=>b.onclick=()=>{$('#fs').value=b.dataset.f;table();$('#inv').scrollIntoView()});
+  const L={critical:'Kritis',warning:'Waspada',info:'Info'};
+  $('#alCount').textContent=D.alerts.length+' peringatan';
+  $('#alerts').innerHTML=D.alerts.length?D.alerts.map(a=>`<div class="al ${a.level}"><i>${L[a.level]}</i><span>${esc(a.text)}</span></div>`).join(''):'<div class="card">Tidak ada masalah persediaan. 🎉</div>';
+  $('#actions').innerHTML=D.actions.length?D.actions.map((a,n)=>{const it=by[a.kode],show=it&&(it.status!=='Aman'||it.risk);
+   return `<div class="card act"><div class="n"><span class="pr p${a.priority}">${n+1}</span><span>${esc(a.text)}</span></div>${show?wa(it):''}</div>`}).join(''):'<div class="card">Belum ada tindakan hari ini.</div>';
+  const noWa=I.filter(i=>(i.status!=='Aman')&&!(i.supplier&&i.supplier.wa)).length;
+  $('#waHint').textContent=noWa?'Tombol WhatsApp aktif setelah nomor supplier diisi di sheet "Supplier" (data supplier belum tersedia).':'';
+  const cats=[...new Set(I.map(i=>i.kategori))];$('#fc').innerHTML='<option value="">Semua kategori</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');
+  table();sales();dq();
+  $('#foot').textContent='Email notifikasi ROP: '+(D.cfg.emailAktif?'aktif (dikirim otomatis tiap pagi lewat Apps Script).':'belum aktif — isi EMAIL_PENERIMA di sheet Config lalu pasang trigger.')+(D.generatedAt?' · Diperbarui '+new Date(D.generatedAt).toLocaleString('id-ID'):'');
+  if(D.snapshot){const b=$('#banner');b.style.display='block';b.textContent='Mode snapshot: data dibaca dari file Excel, bukan live. Isi API_URL di config.js agar terhubung ke Google Sheets.'}
+}
+const COLS=[['prio','Produk'],['stok','Stok','n'],['rop','ROP','n'],['status','Status'],['dos','Days of Supply','n'],['lead','Lead time','n'],['trendPct','Tren 14 hari'],['nilai','Nilai stok','n']];
+function table(){
+  $('#thead').innerHTML=COLS.map(c=>`<th class="${c[2]||''}" data-k="${c[0]}">${c[1]}${sort.k===c[0]?(sort.d>0?' ▲':' ▼'):''}</th>`).join('')+'<th></th>';
+  document.querySelectorAll('#thead th[data-k]').forEach(h=>h.onclick=()=>{sort={k:h.dataset.k,d:sort.k===h.dataset.k?-sort.d:1};table()});
+  const q=$('#q').value.toLowerCase(),f=$('#fs').value,c=$('#fc').value;
+  let a=D.items.filter(i=>(!q||(i.nama+i.kode).toLowerCase().includes(q))&&(!c||i.kategori===c)&&(!f||(f==='overstock'?i.overstock:f==='slow'?i.slow:i.status===f)));
+  const v=i=>sort.k==='prio'?PR[i.status]*1e6+(i.dos===null?9e5:i.dos):sort.k==='status'?PR[i.status]:sort.k==='dos'?(i.dos===null?1e9:i.dos):sort.k==='trendPct'?(i.trendPct??0):i[sort.k];
+  a.sort((x,y)=>(v(x)>v(y)?1:v(x)<v(y)?-1:0)*sort.d);
+  const T={Meningkat:'▲ Naik',Stabil:'● Stabil',Menurun:'▼ Turun'};
+  $('#rows').innerHTML=a.map(i=>`<tr><td class="nm" data-l="Produk"><b>${esc(i.nama)}</b><small>${i.kode} · ${esc(i.kategori)}</small>${i.overstock?'<span class="tag">overstock</span>':''}${i.slow?'<span class="tag">slow-moving</span>':''}${i.risk?'<span class="tag">risiko habis</span>':''}</td>
+   <td class="n" data-l="Stok">${nf(i.stok)} ${i.satuan}</td><td class="n" data-l="ROP">${nf(i.rop)}</td><td data-l="Status"><span class="chip ${i.status}">${i.status}</span></td>
+   <td class="n" data-l="Days of Supply">${i.dos===null?'Tidak ada penjualan':r1(i.dos)+' hari'}</td><td class="n" data-l="Lead time">${i.lead} hari</td>
+   <td data-l="Tren">${T[i.trend]}${i.trendPct!==null?' ('+(i.trendPct>0?'+':'')+Math.round(i.trendPct)+'%)':''}</td><td class="n" data-l="Nilai stok">${rp(i.nilai)}</td>
+   <td>${i.status!=='Aman'?wa(i):''}</td></tr>`).join('')||'<tr><td colspan="9">Tidak ada produk yang cocok.</td></tr>';
+}
+function seg(id,opts,key,fn){const e=$(id);e.innerHTML=opts.map(o=>`<button class="${ui[key]===o[0]?'on':''}" data-v="${o[0]}">${o[1]}</button>`).join('');
+  e.querySelectorAll('button').forEach(b=>b.onclick=()=>{ui[key]=isNaN(b.dataset.v)?b.dataset.v:+b.dataset.v;fn()})}
+function sales(){
+  seg('#sm',[['qty','Unit'],['omzet','Omzet']],'m',sales);seg('#sr',[[14,'14 hr'],[30,'30 hr'],[999,'Semua']],'r',sales);seg('#sp',[[14,'14 hari'],[0,'Total']],'p',sales);
+  const day=D.daily,end=Date.parse(D.refDate+'T00:00:00Z'),n=Math.min(ui.r,61),m={};day.forEach(x=>m[x.tanggal]=x);
+  const pts=[];for(let i=n-1;i>=0;i--){const d=new Date(end-i*864e5).toISOString().slice(0,10);pts.push({d,v:(m[d]||{})[ui.m]||0})}
+  const W=640,H=230,P={l:46,r:10,t:10,b:26},mx=Math.max(1,...pts.map(p=>p.v))*1.1,X=i=>P.l+(W-P.l-P.r)*i/Math.max(1,pts.length-1),Y=v=>H-P.b-(H-P.t-P.b)*v/mx;
+  const fm=v=>ui.m==='omzet'?(v>=1e6?r1(v/1e6)+' jt':nf(v/1e3)+' rb'):nf(v);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Tren penjualan harian">`;
+  for(let g=0;g<=4;g++){const v=mx*g/4;s+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--bd)"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end">${fm(v)}</text>`}
+  const path=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1)).join('');
+  s+=`<path d="${path}L${X(pts.length-1)} ${H-P.b}L${X(0)} ${H-P.b}Z" fill="var(--pri)" opacity=".12"/><path d="${path}" fill="none" stroke="var(--pri)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  pts.forEach((p,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(p.v)}" r="${pts.length>40?2:3.5}" fill="var(--pri)"><title>${tgl(p.d)}: ${ui.m==='omzet'?rp(p.v):nf(p.v)+' unit'}</title></circle>`});
+  [0,Math.floor((pts.length-1)/2),pts.length-1].forEach((i,j)=>{s+=`<text x="${X(i)}" y="${H-6}" text-anchor="${j==0?'start':j==2?'end':'middle'}">${tgl(pts[i].d).replace(/ \d{4}$/,'')}</text>`});
+  $('#line').innerHTML=s+'</svg>';
+  const key=ui.p?'jual14':'keluar',tot=D.items.slice().sort((a,b)=>b[key]-a[key]),M=Math.max(1,tot[0][key]);
+  $('#top').innerHTML=tot.slice(0,5).map((i,n)=>`<div class="bar"><span>${n+1}. ${esc(i.nama.replace(/ (isi )?\d+ ?[gx]?.*$/,''))}</span><div><div style="width:${i[key]/M*100}%"></div></div><b>${nf(i[key])} ${i.satuan}</b></div>`).join('')+'<p class="note">Urut berdasarkan unit terjual '+(ui.p?'dalam 14 hari terakhir.':'sejak 1 Okt.')+'</p>';
+}
+function dq(){const e=$('#dq');if(!D.issues.length){e.innerHTML='';return}
+  e.innerHTML=`<details class="card"><summary><b>🔎 Kualitas Data: ${D.issues.length} transaksi perlu dicek</b></summary><table style="margin-top:8px"><thead><tr><th>Ref</th><th>Tanggal</th><th>Kode</th><th class="n">Qty</th><th>Masalah</th></tr></thead><tbody>${D.issues.map(i=>`<tr><td data-l="Ref">${esc(i.ref)}</td><td data-l="Tanggal">${i.tanggal}</td><td data-l="Kode">${esc(i.kode)}</td><td class="n" data-l="Qty">${i.qty}</td><td data-l="Masalah" style="white-space:normal">${esc(i.masalah)}</td></tr>`).join('')}</tbody></table></details>`}
+$('#reload').onclick=load;$('#q').oninput=table;$('#fs').onchange=table;$('#fc').onchange=table;load();
+</script>
+</body>
+</html>
